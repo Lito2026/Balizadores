@@ -334,3 +334,75 @@ nav button[aria-pressed=true] {
 #offline[data-ready="true"] {
     color: #166534;
 }
+
+/* Portada de herramientas y guía de señales */
+#landing h1 {
+    text-align: center;
+}
+.signal-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.signal-card img {
+    height: 170px;
+}
+.signal-images {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.signal-flag {
+    width: min(140px, 42%);
+    height: 100px;
+    object-fit: contain;
+}
+.whistle {
+    width: 48px;
+    height: 36px;
+}
+.signal-copy {
+    white-space: pre-line;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* Cabecera de las pantallas interiores y marcos de imágenes */
+.page-brand {
+    text-align: center;
+    margin: 16px 0 24px;
+}
+.page-brand h2 {
+    font-size: clamp(1.25rem, 3.5vw, 2rem);
+    margin: 0;
+}
+.course img, .diagram, .signal-flag, nav button img {
+    border: 0;
+    background: transparent;
+}
+.signal-sounds {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(4px, 2vw, 14px);
+    margin: 0 0 24px;
+}
+.signal-sounds .whistle {
+    width: min(64px, 17%);
+    height: auto;
+    object-fit: contain;
+    min-width: 0;
+}
+
+/* V12: banderas originales y etiquetas */
+#signals .choose, #signalDetail .choose { font-size: 1.2rem; text-align: center; }
+.card-flags { display:flex; align-items:center; justify-content:center; gap:8px; min-height:170px; }
+.flag-wrap { display:inline-flex; flex-direction:column; align-items:flex-end; width:min(140px,40%); min-width:0; }
+.flag-wrap img, .course .flag-wrap img { width:100%; height:100px; object-fit:contain; margin:0; border:0; background:transparent; }
+.flag-letter { font-weight:700; font-size:.9rem; }
+.flag-or { font-size:clamp(1.3rem,4vw,2.2rem); font-weight:800; }
+.ics-chart { display:block; width:100%; height:auto; }
+@media(min-width:700px) { #toolCards { grid-template-columns:repeat(3,minmax(0,1fr)); } }

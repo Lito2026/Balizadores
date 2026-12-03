@@ -59,6 +59,144 @@ const words = {
     }
 };
 
+Object.assign(words.es, {
+    "toolsTitle": "HERRAMIENTAS PARA BALIZADORES",
+    "whatDo": "¿Qué quieres hacer?",
+    "lay": "Balizar",
+    "signalTitle": "Cómo indicar algo",
+    "icsTitle": "Código Internacional de Señales - C.I.S. / INTERCO"
+});
+Object.assign(words.en, {
+    "toolsTitle": "TOOLS FOR MARK LAYERS",
+    "whatDo": "What would you like to do?",
+    "lay": "Lay Marks",
+    "signalTitle": "How to Signal",
+    "icsTitle": "International Code of Signals - I.C.S. / INTERCO"
+});
+
+// Guía de señales de regata
+const signals = [
+    {
+        "id": "recall",
+        "es": {
+            "label": "Indicar una Llamada General",
+            "title": "Como indicar una llamada general en la salida",
+            "text": "Izar en la lancha la bandera del 1er repetidor del CIS y cruzar la proa a todos los regatistas con la bandera izada.\nEn el barco del comité de regatas también se izará acompañada de 2 pitadas.\nSe recomienda salir del lado de babor hacia el de estribor de la línea de salida."
+        },
+        "en": {
+            "label": "Signal a General Recall",
+            "title": "How to signal a general recall at the start",
+            "text": "Hoist the First Substitute on the mark-laying boat and pass ahead of all competitors with the flag displayed.\nThe race committee vessel will also display it with two sound signals.\nIt is recommended to proceed from the port end towards the starboard end of the starting line."
+        },
+        "images": [
+            "first"
+        ]
+    },
+    {
+        "id": "change",
+        "es": {
+            "label": "Indicar un cambio de recorrido",
+            "title": "Como indicar un cambio de recorrido para el siguiente tramo.",
+            "text": "Se indica al inicio del tramo que se va a modificar.\nEn una baliza normal colócate en la zona exterior del recorrido creando una línea imaginaria entre el barco y la baliza, perpendicular al sentido del recorrido.\nEn una puerta te colocas en medio de la puerta.\n\nSi se va a cambiar la dirección del tramo, la señal consistirá en mostrar la bandera C con sonidos repetidos junto el nuevo rumbo de compás o un triángulo verde si el cambio es a estribor o un rectángulo rojo si el cambio es a babor.\n\nSi se va a cambiar la longitud del tramo, la señal consistirá en mostrar la bandera C con sonidos repetidos y un signo (–) si la longitud se va a reducir o un signo (+) si la longitud se va a aumentar.\nPueden usarse ambos a la vez, si se va a cambiar la dirección y la longitud del tramo en el mismo momento.\n\nSi solo afecta a una clase, acompañarla con la bandera de la clase a la que afecte, para que el resto de clases no lo tenga en cuenta"
+        },
+        "en": {
+            "label": "Signal a Change of Course",
+            "title": "How to signal a change of the next leg of the course",
+            "text": "Signal at the beginning of the leg to be changed.\nAt a rounding mark, station the boat outside the course, forming an imaginary line between the boat and the mark perpendicular to the direction of the leg.\nAt a gate, station the boat between the gate marks.\n\nTo change the direction of the leg, display flag C with repetitive sounds and either the new compass bearing, a green triangle for a change to starboard, or a red rectangle for a change to port.\n\nTo change the length of the leg, display flag C with repetitive sounds and a minus sign (–) to shorten the leg or a plus sign (+) to lengthen it.\nBoth signals may be used together when changing direction and length at the same time.\n\nIf the change applies to one class only, display that class flag as well so other classes disregard the signal."
+        },
+        "images": [
+            "c",
+            "green",
+            "red",
+            "minus",
+            "plus",
+            "whistle",
+            "whistle",
+            "whistle",
+            "whistle",
+            "whistle"
+        ]
+    },
+    {
+        "id": "shorten",
+        "es": {
+            "label": "Indicar un acortamiento",
+            "title": "Como indicar un acortamiento en una baliza.",
+            "text": "Se indica en una baliza que hay que rodear, y ahí es donde termina la regata.\n\nEn una baliza normal colócate en la zona exterior del recorrido creando una línea imaginaria entre el barco y la baliza, perpendicular al sentido del recorrido.\n\nEn una puerta te colocas junto a una de las balizas de la puerta.\n\nIzas la bandera S con 2 sonidos antes de que el primer barco cruce la línea de llegada y apuntas el orden de llegada.\n\nSi solo afecta a una clase, acompañarla con la bandera de la clase a la que afecte, para que el resto de clases no lo tenga en cuenta."
+        },
+        "en": {
+            "label": "Signal a Shortened Course",
+            "title": "How to signal a shortened course at a mark",
+            "text": "Signal at a rounding mark, where the race will finish.\n\nAt a rounding mark, station the boat outside the course, forming an imaginary line between the boat and the mark perpendicular to the direction of the leg.\n\nAt a gate, station the boat alongside one of the gate marks.\n\nDisplay flag S with two sounds before the first boat crosses the finishing line and record the finishing order.\n\nIf the signal applies to one class only, display that class flag as well so other classes disregard it."
+        },
+        "images": [
+            "s",
+            "whistle",
+            "whistle"
+        ]
+    },
+    {
+        "id": "missing",
+        "es": {
+            "label": "Indicar una baliza perdida",
+            "title": "Como indicar una baliza perdida.",
+            "text": "Te colocas en la posición de la baliza perdida y muestras la bandera M y haces sonidos repetidos."
+        },
+        "en": {
+            "label": "Signal a Missing Mark",
+            "title": "How to signal a missing mark",
+            "text": "Station the boat at the position of the missing mark, display flag M and make repetitive sounds."
+        },
+        "images": [
+            "m",
+            "whistle",
+            "whistle",
+            "whistle",
+            "whistle",
+            "whistle"
+        ]
+    },
+    {
+        "id": "abandon",
+        "es": {
+            "label": "Indicar la anulación de una prueba",
+            "title": "Como indicar la anulación de una prueba",
+            "text": "Izar en la lancha la bandera N del CIS y cruzar la proa a todos los regatistas con la bandera izada.\nEn el barco del comité de regatas también se izará acompañada de 3 pitadas.\n\nSi solo afecta a una clase, acompañarla con la bandera de la clase a la que afecte, para que el resto de clases no lo tenga en cuenta."
+        },
+        "en": {
+            "label": "Signal Abandonment of a Race",
+            "title": "How to signal abandonment of a race",
+            "text": "Hoist flag N on the mark-laying boat and pass ahead of all competitors with the flag displayed.\nThe race committee vessel will also display it with three sound signals.\n\nIf the signal applies to one class only, display that class flag as well so other classes disregard it."
+        },
+        "images": [
+            "n"
+        ]
+    },
+    {
+        "id": "propulsion",
+        "es": {
+            "label": "Indicar si se aplica la regla 42 (Propulsión)",
+            "title": "Cómo indicar que se aplica o no la regla 42 (Propulsión).",
+            "text": "Si el viento arrecia por encima del límite establecido, el comité de regatas puede izar la bandera O junto con señales fónicas repetidas en una baliza para señalar que el bombeo (“pumping”), el balanceo (“rocking”) y el envión (“ooching”) se permiten tal como prevén las reglas de clase una vez se haya pasado la baliza.\n\nSi el viento amaina por debajo del límite establecido, el comité de regatas puede izar la bandera R junto con señales fónicas repetidas en una baliza para señalar que la regla 42, tal como haya sido modificada por las reglas de clase, se aplica una vez se haya pasado la baliza.\n\nEn una baliza normal colócate en la zona exterior del recorrido creando una línea imaginaria entre el barco y la baliza, perpendicular al sentido del recorrido, iza la bandera correspondiente y realiza pitadas repetidas.\n\nEn una puerta te colocas en medio de la puerta, iza la bandera correspondiente y realiza pitadas repetidas.\n\nSi solo afecta a una clase, acompañarla con la bandera de la clase a la que afecte, para que el resto de clases no lo tenga en cuenta."
+        },
+        "en": {
+            "label": "Signal whether rule 42 applies (Propulsion)",
+            "title": "How to signal whether rule 42 applies (Propulsion).",
+            "text": "If the wind increases above the specified limit, the race committee may display flag O with repetitive sounds at a mark to signal that pumping, rocking and ooching are permitted as specified in the class rules after passing the mark.\n\nIf the wind decreases below the specified limit, the race committee may display flag R with repetitive sounds at a mark to signal that rule 42, as modified by the class rules, applies after passing the mark.\n\nAt a rounding mark, station the boat outside the course, forming an imaginary line between the boat and the mark perpendicular to the direction of the leg. Display the appropriate flag and make repetitive sounds.\n\nAt a gate, station the boat between the gate marks, display the appropriate flag and make repetitive sounds.\n\nIf the signal applies to one class only, display that class flag as well so other classes disregard it."
+        },
+        "images": [
+            "o",
+            "or",
+            "r",
+            "whistle",
+            "whistle",
+            "whistle",
+            "whistle",
+            "whistle"
+        ]
+    }
+];
+
 // Valores iniciales y recorridos
 const defaults = {
     trapezoidal: [270, 110, 70],
@@ -66,8 +204,8 @@ const defaults = {
 };
 const routes = {
     trapezoidal: ['4 1', '1 4', '1 2', '2 1', '2 3', '3 2', '3 4', '4 3', '3 finish', 'finish 3',
-        'portGate starboardGate', 'starboardGate portGate'],
-    triangulo: ['3 1', '1 3', '1 2', '2 1', '2 3', '3 2']
+        'portGate starboardGate', 'starboardGate portGate', 'PIN RC', 'RC PIN'],
+    triangulo: ['3 1', '1 3', '1 2', '2 1', '2 3', '3 2', 'PIN RC', 'RC PIN']
 };
 
 // Cálculo de rumbos
@@ -88,8 +226,8 @@ function bearings(mode, w, o, i) {
     const starboardToPort = valid ? compass(w - 90) : null;
 
     return mode === 'trapezoidal'
-        ? [a, b, c, d, b, a, d, c, f, g, portToStarboard, starboardToPort]
-        : [a, b, c, d, f, g];
+        ? [a, b, c, d, b, a, d, c, f, g, portToStarboard, starboardToPort, portToStarboard, starboardToPort]
+        : [a, b, c, d, f, g, portToStarboard, starboardToPort];
 
 }
 if (typeof module !== 'undefined')
@@ -103,6 +241,94 @@ if (typeof document !== 'undefined') {
     }
     catch { }
     let mode = null;
+    let selectedSignal = null;
+    function showPage(id) {
+        for (const page of ['landing', 'home', 'calc', 'signals', 'signalDetail', 'ics']) {
+            $(page).hidden = page !== id;
+        }
+        window.scrollTo(0, 0);
+    }
+
+    const flagFiles = {first:'first.png', c:'c.webp', s:'s.webp', m:'m.webp', n:'n.png', o:'o.png', r:'r.webp'};
+    function flagElement(name) {
+        const wrap = document.createElement('span');
+        wrap.className = 'flag-wrap';
+        const img = new Image();
+        img.src = 'images/' + flagFiles[name];
+        img.alt = name === 'first' ? '1 REP' : name.toUpperCase();
+        const caption = document.createElement('span');
+        caption.className = 'flag-letter';
+        caption.textContent = '(' + img.alt + ')';
+        wrap.append(img, caption);
+        return wrap;
+    }
+    function orElement() {
+        const el = document.createElement('span');
+        el.className = 'flag-or';
+        el.textContent = lang === 'es' ? 'Ó' : 'OR';
+        return el;
+    }
+    function makeCard(label, image, action, flagNames = []) {
+        const card = document.createElement('article');
+        card.className = 'course signal-card';
+        const img = new Image();
+        if (!flagNames.length) img.src = 'images/' + image;
+        img.alt = '';
+        const button = document.createElement('button');
+        button.textContent = label;
+        button.onclick = action;
+        if (flagNames.length) {
+            const group = document.createElement('div');
+            group.className = 'card-flags';
+            for (const name of flagNames) group.append(name === 'or' ? orElement() : flagElement(name));
+            card.append(group, button);
+        } else card.append(img, button);
+        return card;
+    }
+
+    function drawSignals() {
+        $('toolCards').replaceChildren(
+            makeCard(t('lay'), 'trapezoidal.png', () => showPage('home')),
+            makeCard(t('signalTitle'), 'Aviso.webp', () => showPage('signals')),
+            makeCard(t('icsTitle'), 'ics-chart.svg', () => showPage('ics'))
+        );
+        $('signalCards').replaceChildren();
+        for (const signal of signals) {
+            $('signalCards').append(makeCard(signal[lang].label, flagFiles[signal.images[0]], () => {
+                selectedSignal = signal;
+                drawDetail();
+                showPage('signalDetail');
+            }, signal.id === 'propulsion' ? ['o','or','r'] : [signal.images[0]]));
+        }
+        if (selectedSignal) drawDetail();
+    }
+
+    function drawDetail() {
+        $('detailTitle').textContent = selectedSignal[lang].title;
+        $('detailImages').replaceChildren();
+        $('detailSounds').replaceChildren();
+        const labels = {
+            es: {first:'Primer repetidor', c:'Bandera C', s:'Bandera S', m:'Bandera M', n:'Bandera N', green:'Triángulo verde', red:'Rectángulo rojo', minus:'Menos', plus:'Más', whistle:'Silbato'},
+            en: {first:'First Substitute', c:'Flag C', s:'Flag S', m:'Flag M', n:'Flag N', green:'Green triangle', red:'Red rectangle', minus:'Minus', plus:'Plus', whistle:'Sound signal'}
+        };
+        for (const name of selectedSignal.images) {
+            if (flagFiles[name] || name === 'or') {
+                $('detailImages').append(name === 'or' ? orElement() : flagElement(name));
+                continue;
+            }
+            const img = new Image();
+            img.src = 'images/' + name + '.webp';
+            img.alt = labels[lang][name];
+            img.className = name === 'whistle' ? 'whistle' : 'signal-flag';
+            $(name === 'whistle' ? 'detailSounds' : 'detailImages').append(img);
+        }
+        $('detailSounds').hidden = !selectedSignal.images.includes('whistle');
+        $('detailText').textContent = selectedSignal[lang].text.replace(/\n+/g, '\n\n');
+    }
+    $('icsBack').onclick = () => showPage('landing');
+    $('homeBack').onclick = () => showPage('landing');
+    $('signalsBack').onclick = () => showPage('landing');
+    $('detailBack').onclick = () => showPage('signals');
     const t = k => words[lang][k];
     const vals = {
         trapezoidal: [...defaults.trapezoidal],
@@ -117,6 +343,7 @@ if (typeof document !== 'undefined') {
         document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
         for (const l of ['es', 'en'])
             $(l).setAttribute('aria-pressed', String(l === lang));
+        drawSignals();
         $('cards').replaceChildren();
         for (const m of Object.keys(defaults)) {
             const card = document.createElement('article');
@@ -139,8 +366,7 @@ if (typeof document !== 'undefined') {
     // Selección del recorrido
     function open(m) {
         mode = m;
-        $('home').hidden = true;
-        $('calc').hidden = false;
+        showPage('calc');
         drawFields();
         window.scrollTo(0, 0);
     }
@@ -219,8 +445,7 @@ if (typeof document !== 'undefined') {
         };
     $('back').onclick = () => {
         mode = null;
-        $('calc').hidden = true;
-        $('home').hidden = false;
+        showPage('home');
     };
     $('reset').onclick = () => {
         vals[mode] = [...defaults[mode]];
