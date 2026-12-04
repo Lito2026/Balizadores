@@ -406,3 +406,25 @@ nav button[aria-pressed=true] {
 .flag-or { font-size:clamp(1.3rem,4vw,2.2rem); font-weight:800; }
 .ics-chart { display:block; width:100%; height:auto; }
 @media(min-width:700px) { #toolCards { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+/* Diagramas de situación: tamaño natural, sin ampliación */
+.signal-situations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 720px;
+    margin: 0 auto 24px;
+    align-items: center;
+    justify-items: center;
+}
+.signal-situations.single {
+    grid-template-columns: minmax(0, 1fr);
+}
+.signal-situations img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    border: 0;
+    object-fit: contain;
+}

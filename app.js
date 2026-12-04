@@ -303,6 +303,32 @@ if (typeof document !== 'undefined') {
         if (selectedSignal) drawDetail();
     }
 
+    const situationFiles = {
+    "recall": [
+        "Situacion-REP.webp"
+    ],
+    "change": [
+        "Situacion-C-01.webp",
+        "Situacion-C-02.webp"
+    ],
+    "shorten": [
+        "Situacion-S-01.png",
+        "Situacion-S-02.webp"
+    ],
+    "missing": [
+        "Situacion-M.webp"
+    ],
+    "abandon": [
+        "Situacion-N.webp"
+    ],
+    "propulsion": [
+        "Situacion-O-01.webp",
+        "Situacion-R-01.webp",
+        "Situacion-O-02.webp",
+        "Situacion-R-02.webp"
+    ]
+};
+
     function drawDetail() {
         $('detailTitle').textContent = selectedSignal[lang].title;
         $('detailImages').replaceChildren();
@@ -323,6 +349,16 @@ if (typeof document !== 'undefined') {
             $(name === 'whistle' ? 'detailSounds' : 'detailImages').append(img);
         }
         $('detailSounds').hidden = !selectedSignal.images.includes('whistle');
+        const situations = $('detailSituations');
+        situations.replaceChildren();
+        const diagrams = situationFiles[selectedSignal.id] || [];
+        situations.classList.toggle('single', diagrams.length === 1);
+        diagrams.forEach((file, index) => {
+            const img = new Image();
+            img.src = 'images/' + file;
+            img.alt = selectedSignal[lang].label + ' – ' + (lang === 'es' ? 'Situación ' : 'Diagram ') + (index + 1);
+            situations.append(img);
+        });
         $('detailText').textContent = selectedSignal[lang].text.replace(/\n+/g, '\n\n');
     }
     $('icsBack').onclick = () => showPage('landing');
