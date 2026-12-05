@@ -60,6 +60,9 @@ const words = {
 };
 
 Object.assign(words.es, {
+    equipment: "Material necesario",
+    equipmentReset: "Reiniciar",
+    equipmentChecked: "comprobados",
     "toolsTitle": "HERRAMIENTAS PARA BALIZADORES",
     "whatDo": "¿Qué quieres hacer?",
     "lay": "Balizar",
@@ -67,6 +70,9 @@ Object.assign(words.es, {
     "icsTitle": "Código Internacional de Señales - C.I.S. / INTERCO"
 });
 Object.assign(words.en, {
+    equipment: "Required Equipment",
+    equipmentReset: "Reset",
+    equipmentChecked: "checked",
     "toolsTitle": "TOOLS FOR MARK LAYERS",
     "whatDo": "What would you like to do?",
     "lay": "Lay Marks",
@@ -97,12 +103,12 @@ const signals = [
         "es": {
             "label": "Indicar un cambio de recorrido",
             "title": "Como indicar un cambio de recorrido para el siguiente tramo.",
-            "text": "Se indica al inicio del tramo que se va a modificar.\nEn una baliza normal colócate en la zona exterior del recorrido creando una línea imaginaria entre el barco y la baliza, perpendicular al sentido del recorrido.\nEn una puerta te colocas en medio de la puerta.\n\nSi se va a cambiar la dirección del tramo, la señal consistirá en mostrar la bandera C con sonidos repetidos junto el nuevo rumbo de compás o un triángulo verde si el cambio es a estribor o un rectángulo rojo si el cambio es a babor.\n\nSi se va a cambiar la longitud del tramo, la señal consistirá en mostrar la bandera C con sonidos repetidos y un signo (–) si la longitud se va a reducir o un signo (+) si la longitud se va a aumentar.\nPueden usarse ambos a la vez, si se va a cambiar la dirección y la longitud del tramo en el mismo momento.\n\nSi solo afecta a una clase, acompañarla con la bandera de la clase a la que afecte, para que el resto de clases no lo tenga en cuenta"
+            "text": "Se indica al inicio del tramo que se va a modificar.\nEn una baliza normal colócate en la zona exterior del recorrido creando una línea imaginaria entre el barco y la baliza, perpendicular al sentido del recorrido.\nEn una puerta te colocas en medio de la puerta.\n\nSi se va a cambiar la dirección del tramo, la señal consistirá en mostrar la bandera C con sonidos repetidos junto el nuevo rumbo de compás en una pizarra o un triángulo verde si el cambio es a estribor o un rectángulo rojo si el cambio es a babor.\n\nSi se va a cambiar la longitud del tramo, la señal consistirá en mostrar la bandera C con sonidos repetidos y un signo (–) si la longitud se va a reducir o un signo (+) si la longitud se va a aumentar.\nPueden usarse ambos a la vez, si se va a cambiar la dirección y la longitud del tramo en el mismo momento.\n\nSi solo afecta a una clase, acompañarla con la bandera de la clase a la que afecte, para que el resto de clases no lo tenga en cuenta"
         },
         "en": {
             "label": "Signal a Change of Course",
             "title": "How to signal a change of the next leg of the course",
-            "text": "Signal at the beginning of the leg to be changed.\nAt a rounding mark, station the boat outside the course, forming an imaginary line between the boat and the mark perpendicular to the direction of the leg.\nAt a gate, station the boat between the gate marks.\n\nTo change the direction of the leg, display flag C with repetitive sounds and either the new compass bearing, a green triangle for a change to starboard, or a red rectangle for a change to port.\n\nTo change the length of the leg, display flag C with repetitive sounds and a minus sign (–) to shorten the leg or a plus sign (+) to lengthen it.\nBoth signals may be used together when changing direction and length at the same time.\n\nIf the change applies to one class only, display that class flag as well so other classes disregard the signal."
+            "text": "Signal at the beginning of the leg to be changed.\nAt a rounding mark, station the boat outside the course, forming an imaginary line between the boat and the mark perpendicular to the direction of the leg.\nAt a gate, station the boat between the gate marks.\n\nTo change the direction of the leg, display flag C with repetitive sounds and either the new compass bearing displayed on a board, a green triangle for a change to starboard, or a red rectangle for a change to port.\n\nTo change the length of the leg, display flag C with repetitive sounds and a minus sign (–) to shorten the leg or a plus sign (+) to lengthen it.\nBoth signals may be used together when changing direction and length at the same time.\n\nIf the change applies to one class only, display that class flag as well so other classes disregard the signal."
         },
         "images": [
             "c",
@@ -243,7 +249,7 @@ if (typeof document !== 'undefined') {
     let mode = null;
     let selectedSignal = null;
     function showPage(id) {
-        for (const page of ['landing', 'home', 'calc', 'signals', 'signalDetail', 'ics']) {
+        for (const page of ['landing', 'home', 'calc', 'signals', 'signalDetail', 'ics', 'equipment']) {
             $(page).hidden = page !== id;
         }
         window.scrollTo(0, 0);
@@ -289,7 +295,8 @@ if (typeof document !== 'undefined') {
     function drawSignals() {
         $('toolCards').replaceChildren(
             makeCard(t('lay'), 'trapezoidal.png', () => showPage('home')),
-            makeCard(t('signalTitle'), 'Aviso.webp', () => showPage('signals')),
+            makeCard(t('signalTitle'), 'Aviso.png', () => showPage('signals')),
+            makeCard(t('equipment'), 'material.png', () => showPage('equipment')),
             makeCard(t('icsTitle'), 'ics-chart.svg', () => showPage('ics'))
         );
         $('signalCards').replaceChildren();
@@ -371,6 +378,65 @@ if (typeof document !== 'undefined') {
         triangulo: [...defaults.triangulo]
     };
 
+    // Lista de comprobación de material; conserva las marcas al cambiar de idioma.
+    const equipmentItems = {
+        es: [
+            "GPS para calcular distancia y posición.",
+            "Compás de marcación.",
+            "Radio de banda marina.",
+            "Anemómetro.",
+            "Cataviento.",
+            "Silbato o bocina.",
+            "Banderas M, N, S, 1er Repetidor y C.",
+            "Pizarra, o triángulo verde, cuadrado rojo, signo + y signo -.",
+            "Quitavueltas.",
+            "Balizas.",
+            "1 fondeo con su cabo y su peso por cada baliza, y uno de respeto."
+],
+        en: [
+            "GPS for measuring distance and position.",
+            "Hand-bearing compass.",
+            "Marine VHF radio.",
+            "Anemometer.",
+            "Wind indicator.",
+            "Whistle or horn.",
+            "Flags M, N, S, First Substitute and C.",
+            "Display board, or green triangle, red square, + and − signs.",
+            "Swivels.",
+            "Marks.",
+            "One anchoring set with line and weight for each mark, plus one spare."
+]
+    };
+    const equipmentChecked = Array(11).fill(false);
+    function updateEquipmentCount() {
+        const count = equipmentChecked.filter(Boolean).length;
+        $('equipmentCount').textContent = count + ' / 11 ' + t('equipmentChecked');
+        $('equipmentProgress').value = count;
+    }
+    function drawEquipment() {
+        $('equipmentList').replaceChildren();
+        equipmentItems[lang].forEach((item, index) => {
+            const label = document.createElement('label');
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = equipmentChecked[index];
+            const text = document.createElement('span');
+            text.textContent = item;
+            checkbox.onchange = () => {
+                equipmentChecked[index] = checkbox.checked;
+                updateEquipmentCount();
+            };
+            label.append(checkbox, text);
+            $('equipmentList').append(label);
+        });
+        updateEquipmentCount();
+    }
+    $('equipmentBack').onclick = () => showPage('landing');
+    $('equipmentReset').onclick = () => {
+        equipmentChecked.fill(false);
+        drawEquipment();
+    };
+
     // Actualización del idioma y portada
     function render() {
         document.documentElement.lang = lang;
@@ -380,6 +446,7 @@ if (typeof document !== 'undefined') {
         for (const l of ['es', 'en'])
             $(l).setAttribute('aria-pressed', String(l === lang));
         drawSignals();
+        drawEquipment();
         $('cards').replaceChildren();
         for (const m of Object.keys(defaults)) {
             const card = document.createElement('article');

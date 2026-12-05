@@ -1,12 +1,13 @@
 // Caché y funcionamiento sin conexión
-const CACHE = 'balizadores-v14-1';
+const CACHE = 'balizadores-v15-1';
 const FILES = [
     './',
     './index.html',
     './styles.css',
     './app.js',
     './manifest.json',
-    './images/Aviso.webp',
+    './images/Aviso.png',
+    './images/material.png',
     './images/c.webp',
     './images/compass.svg',
     './images/first.png',

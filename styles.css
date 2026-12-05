@@ -405,7 +405,7 @@ nav button[aria-pressed=true] {
 .flag-letter { font-weight:700; font-size:.9rem; }
 .flag-or { font-size:clamp(1.3rem,4vw,2.2rem); font-weight:800; }
 .ics-chart { display:block; width:100%; height:auto; }
-@media(min-width:700px) { #toolCards { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(min-width:700px) { #toolCards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
 /* Diagramas de situación: tamaño natural, sin ampliación */
 .signal-situations {
@@ -428,3 +428,13 @@ nav button[aria-pressed=true] {
     border: 0;
     object-fit: contain;
 }
+
+/* V15: lista de material */
+#equipment .choose { text-align: center; }
+.equipment-status { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+#equipmentProgress { width:100%; accent-color:#075da9; margin:12px 0; }
+#equipmentList { display:grid; gap:8px; }
+#equipmentList label { display:flex; align-items:center; gap:12px; padding:14px; border-radius:10px; background:#edf5fc; cursor:pointer; }
+#equipmentList label:nth-child(odd) { background:#dcebf8; }
+#equipmentList input { width:22px; height:22px; flex:0 0 22px; accent-color:#075da9; margin:0; }
+#equipmentList input:checked + span { text-decoration:line-through; }

@@ -32,7 +32,7 @@
                 </nav>
             </header>
             <div class="top-status">
-                <span>© Angel Ruiz · V14</span>
+                <span>© Angel Ruiz · V15</span>
                 <span id="offline" role="status">Disponible sin conexión*</span>
             </div>
         </div>
@@ -64,6 +64,22 @@
                     <div class="signal-sounds" id="detailSounds" hidden></div>
                     <div class="signal-situations" id="detailSituations"></div>
                     <div class="guidance signal-copy" id="detailText"></div>
+                </div>
+            </section>
+            <section id="equipment" hidden>
+                <button class="secondary" id="equipmentBack" data-t="back"></button>
+                <div class="page-brand">
+                    <img alt="" class="home-logo" src="images/icon-512.png"/>
+                    <h2 data-t="tag"></h2>
+                </div>
+                <h1 class="choose" data-t="equipment"></h1>
+                <div class="panel equipment-panel">
+                    <div class="equipment-status">
+                        <span id="equipmentCount" role="status"></span>
+                        <button class="secondary" id="equipmentReset" data-t="equipmentReset"></button>
+                    </div>
+                    <progress id="equipmentProgress" max="11" value="0" aria-labelledby="equipmentCount"></progress>
+                    <div id="equipmentList"></div>
                 </div>
             </section>
             <section id="ics" hidden>

@@ -1,4 +1,4 @@
-BALIZADORES V14 – Inglés náutico
+BALIZADORES V15 – Inglés náutico
 Descomprime el ZIP conservando la carpeta images y su contenido. Para probar los cálculos abre index.html. Para instalar y usar sin conexión publica la carpeta completa en un servidor HTTPS (o prueba localmente con python -m http.server 8000 y http://localhost:8000).
 Android/Chrome: menú > Instalar aplicación. iPhone/iPad: Safari > Compartir > Añadir a pantalla de inicio. Ordenador: Chrome/Edge > Instalar aplicación.
 Abre la aplicación una vez con conexión para que se guarden todos los recursos. Los cálculos reproducen las dos hojas de recorridos del Excel, incluyendo su convención de 360 grados. Los ángulos deben sumar 180 grados. La hoja DATOS no se ofrece como tercera modalidad.
@@ -20,3 +20,5 @@ V12: imágenes nuevas, párrafos separados por una línea en blanco y recursos a
 V13: once diagramas de situación en las seis pantallas de señales, disponibles sin conexión.
 
 V14: los diagramas de situación se muestran a su tamaño natural o reducido, nunca ampliado.
+
+V15: nueva imagen de aviso, lista bilingüe interactiva de material y aclaración de la pizarra en el cambio de recorrido.
